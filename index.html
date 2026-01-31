@@ -3,999 +3,374 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>恋爱合拍指数测评</title>
+    <title>内在光影：原生家庭影响深度测评</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        :root {
-            --primary-color: #E6A4B4; /* 莫兰迪粉 */
-            --primary-dark: #D885A3;
-            --secondary-color: #F3D7CA; /* 杏色 */
-            --bg-gradient: linear-gradient(135deg, #FFF0F5 0%, #F8E4E9 100%);
-            --glass-bg: rgba(255, 255, 255, 0.65);
-            --glass-border: rgba(255, 255, 255, 0.8);
-            --text-main: #5D4E54;
-            --text-sub: #9E8A90;
-            --shadow: 0 10px 40px rgba(230, 164, 180, 0.25);
-            --radius: 28px;
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@300;400;500&display=swap');
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            --accent-soft: #a8dadc;
+            --text-main: #2d3436;
+            --glass: rgba(255, 255, 255, 0.7);
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-            background: #FFF0F5;
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-gradient);
             color: var(--text-main);
-            height: 100vh;
-            overflow: hidden;
+            min-height: 100vh;
+            margin: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
             position: relative;
         }
 
-        /* 动态背景光斑 */
-        .blob {
-            position: absolute;
-            filter: blur(50px);
-            z-index: 0;
-            opacity: 0.8;
-            animation: float 10s infinite ease-in-out;
-        }
-        .blob-1 {
-            top: -10%;
-            left: -10%;
-            width: 300px;
-            height: 300px;
-            background: #F3D7CA;
-            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-        }
-        .blob-2 {
-            bottom: -10%;
-            right: -10%;
-            width: 350px;
-            height: 350px;
-            background: #E6A4B4;
-            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-            animation-delay: -5s;
-        }
-        .blob-3 {
-            top: 40%;
-            left: 30%;
-            width: 200px;
-            height: 200px;
-            background: #FFE4E1;
-            border-radius: 50%;
-            opacity: 0.6;
-            animation: float 8s infinite reverse ease-in-out;
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            padding: 40px 24px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        @keyframes float {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            50% { transform: translate(20px, 30px) rotate(10deg); }
-            100% { transform: translate(0, 0) rotate(0deg); }
-        }
-
-        /* 主容器 */
-        #app {
-            width: 100%;
-            max-width: 480px;
-            height: 100%;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            z-index: 10; /* 高于背景 */
-        }
-
-        /* 页面通用 */
-        .page {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 30px;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-
-        .page.hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(0.95);
-        }
-
-        /* 欢迎页设计 */
-        .welcome-card {
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 40px;
-            padding: 60px 30px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            box-shadow: 0 20px 50px rgba(230, 164, 180, 0.15);
-        }
-
-        .main-icon {
-            font-size: 72px;
-            margin-bottom: 24px;
-            animation: heartbeat 2s infinite ease-in-out;
-            filter: drop-shadow(0 10px 15px rgba(230, 164, 180, 0.4));
-        }
-
-        @keyframes heartbeat {
-            0% { transform: scale(1); }
-            15% { transform: scale(1.15); }
-            30% { transform: scale(1); }
-            45% { transform: scale(1.15); }
-            60% { transform: scale(1); }
-        }
-
-        h1 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            text-align: center;
-            letter-spacing: 1px;
-            background: linear-gradient(45deg, #D885A3, #E6A4B4);
+        /* 强调标题样式 */
+        .main-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            letter-spacing: 0.1em;
+            background: linear-gradient(180deg, #2d3436 0%, #636e72 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: titleFadeIn 1.2s ease forwards;
         }
 
-        p.subtitle {
-            font-size: 16px;
-            color: var(--text-sub);
-            text-align: center;
-            line-height: 1.8;
-            margin-bottom: 40px;
-            font-weight: 400;
+        .sub-title {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #636e72;
+            letter-spacing: 0.2em;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.6s forwards;
         }
 
-        /* 按钮样式升级 */
-        .btn {
-            background: linear-gradient(90deg, #E6A4B4, #D885A3);
-            color: white;
-            border: none;
-            padding: 18px 50px;
-            border-radius: 50px;
-            font-size: 18px;
-            font-weight: 600;
-            box-shadow: 0 10px 25px rgba(216, 133, 163, 0.35);
+        .option-btn {
+            width: 100%;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: left;
+            font-size: 15px;
+            color: #4a4a4a;
+            transition: all 0.3s ease;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            width: 100%;
-            max-width: 280px;
-            text-align: center;
-            letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(rgba(255,255,255,0.2), transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .btn:active {
-            transform: scale(0.96);
-            box-shadow: 0 5px 15px rgba(216, 133, 163, 0.3);
-        }
-
-        .btn.disabled {
-            background: #E0E0E0;
-            box-shadow: none;
-            color: #999;
-            pointer-events: none;
-        }
-
-        /* 答题区域 */
-        #quiz-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding: 24px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.5s;
-        }
-
-        #quiz-container.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* 进度条 */
-        .progress-wrapper {
-            width: 100%;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.4);
-            border-radius: 10px;
-            margin-top: 10px;
-            margin-bottom: 30px;
-            overflow: hidden;
+        .option-btn:active {
+            transform: scale(0.97);
+            background: rgba(168, 218, 220, 0.4);
         }
 
         .progress-bar {
+            height: 4px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 2px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
             height: 100%;
-            background: var(--primary-color);
-            width: 0%;
-            border-radius: 10px;
-            transition: width 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: #a8dadc;
+            transition: width 0.4s ease;
         }
 
-        .progress-text {
-            text-align: right;
-            font-size: 13px;
-            color: var(--text-sub);
-            margin-top: -25px;
-            margin-bottom: 20px;
-            font-weight: 500;
+        /* 动画关键帧 */
+        @keyframes titleFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        /* 问题卡片 */
-        .question-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid rgba(255,255,255,0.6);
-            border-radius: 32px;
-            padding: 32px 26px;
-            box-shadow: var(--shadow);
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow-y: auto;
+        @keyframes fadeIn {
+            to { opacity: 1; }
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
         }
 
-        .question-tag {
-            font-size: 12px;
-            color: var(--primary-dark);
-            background: rgba(230, 164, 180, 0.15);
-            padding: 6px 14px;
-            border-radius: 20px;
-            align-self: flex-start;
-            margin-bottom: 20px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+        .floating-element {
+            animation: floating 5s ease-in-out infinite;
         }
 
-        .question-text {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 30px;
-            line-height: 1.4;
-            color: var(--text-main);
-        }
-
-        /* 选项列表 */
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .option-item {
-            padding: 18px 22px;
-            background: rgba(255, 255, 255, 0.7);
-            border: 1.5px solid transparent;
-            border-radius: 20px;
-            font-size: 16px;
-            color: var(--text-main);
-            transition: all 0.2s;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-        }
-
-        .option-item:active {
-            transform: scale(0.98);
-            background: rgba(255, 255, 255, 0.9);
-        }
-
-        .option-item.selected {
-            border-color: var(--primary-color);
-            background: #FFF5F7;
-            color: var(--primary-dark);
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(230, 164, 180, 0.2);
-        }
-        
-        .radio-indicator {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid #ddd;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-        }
-        
-        .option-item.selected .radio-indicator {
-            border-color: var(--primary-color);
-        }
-
-        .option-item.selected .radio-indicator::after {
-            content: '';
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--primary-color);
-        }
-
-        /* 结果页特有样式 */
-        .score-circle {
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.9);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            box-shadow: 0 15px 40px rgba(230, 164, 180, 0.3);
-            margin-bottom: 30px;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .score-circle::before {
-            content: '';
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            border: 2px dashed var(--primary-color);
-            opacity: 0.3;
-            animation: spin 30s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .score-value {
-            font-size: 52px;
-            font-weight: 800;
-            background: linear-gradient(45deg, #D885A3, #E6A4B4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .score-label {
-            font-size: 14px;
-            color: var(--text-sub);
-            margin-top: 5px;
-        }
-
-        .result-card {
-            background: rgba(255, 255, 255, 0.85);
-            padding: 24px;
-            border-radius: 24px;
-            width: 100%;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
-            backdrop-filter: blur(10px);
-        }
-
-        .result-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .result-text {
-            font-size: 15px;
-            line-height: 1.7;
-            color: var(--text-main);
-            text-align: justify;
-            opacity: 0.9;
-        }
-
+        .hidden { display: none; }
     </style>
 </head>
 <body>
-    <!-- 背景装饰 -->
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
 
-    <div id="app">
-        <!-- 欢迎页 -->
-        <div id="welcome-page" class="page">
-            <div class="welcome-card">
-                <div class="main-icon">💞</div>
-                <h1>合拍指数测评</h1>
-                <p class="subtitle">30道灵魂问答 · 探索关系潜能<br>准备好发现答案了吗？</p>
-                <button class="btn" onclick="startQuiz()">开始探索</button>
-            </div>
+<div class="app-container">
+    <!-- 头部进度 -->
+    <div id="header-progress" class="hidden">
+        <div class="flex justify-between items-end mb-2">
+            <span id="question-index" class="text-xs font-medium text-gray-400">01 / 30</span>
+            <span class="text-xs text-gray-400">深度觉察中</span>
+        </div>
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill" style="width: 3.33%"></div>
+        </div>
+    </div>
+
+    <!-- 欢迎界面 (重构版) -->
+    <div id="view-welcome" class="mt-8">
+        <div class="text-center mb-12">
+            <p class="sub-title mb-2">深度影响测评</p>
+            <h1 class="main-title">原生<br>家庭</h1>
+            <div class="h-1 w-12 bg-gray-300 mx-auto mt-6 opacity-50"></div>
         </div>
 
-        <!-- 测评页 -->
-        <div id="quiz-container">
-            <div class="progress-wrapper">
-                <div class="progress-bar" id="progress-bar"></div>
-            </div>
-            <div class="progress-text" id="progress-text">1/30</div>
-
-            <div id="card-area" style="height: 100%; display: flex; flex-direction: column;">
-                <!-- 动态渲染区域 -->
-            </div>
-        </div>
-
-        <!-- 结果页 -->
-        <div id="result-page" class="page hidden">
-            <div class="score-circle">
-                <span class="score-value" id="final-score">0</span>
-                <span class="score-label">合拍契合度</span>
-            </div>
-            
-            <div style="width: 100%; overflow-y: auto; padding-bottom: 20px; flex: 1;">
-                <div class="result-card">
-                    <div class="result-title">❤️ 关系画像</div>
-                    <div id="result-description" class="result-text">
-                        正在分析...
-                    </div>
-                </div>
-
-                <div class="result-card">
-                    <div class="result-title">💡 恋爱建议</div>
-                    <div id="result-advice" class="result-text">
-                        正在生成...
-                    </div>
-                </div>
-                
-                <div style="display:flex; justify-content:center; margin-top:10px;">
-                    <button class="btn" onclick="location.reload()">重新测试</button>
-                </div>
+        <div class="glass-card text-center">
+            <p class="text-gray-600 text-sm leading-relaxed mb-10 px-2 font-light">
+                本工具旨在通过 30 个维度的量化分析，帮助你识别性格、关系与情绪处理中源于家庭的深层模式，为你提供客观的成长参照。
+            </p>
+            <button onclick="startTest()" class="w-full py-5 bg-[#2d3436] text-white rounded-2xl font-medium shadow-xl hover:shadow-2xl transition-all active:scale-95">
+                开始深度测评
+            </button>
+            <div class="mt-8 flex justify-center space-x-4 opacity-40">
+                <span class="text-[10px] border border-gray-400 px-2 py-1 rounded">专业模型</span>
+                <span class="text-[10px] border border-gray-400 px-2 py-1 rounded">隐私加密</span>
+                <span class="text-[10px] border border-gray-400 px-2 py-1 rounded">5 分钟耗时</span>
             </div>
         </div>
     </div>
 
-    <script>
-        // Hanson，这是更新后的30道全单选题目配置
-        // 注意：原多选题目已调整为单选，text 去除了(可多选)
-        const questions = [
-            // 第一部分：价值观与未来 (1-6)
-            {
-                id: 1,
-                tag: "价值观",
-                text: "如果你们突然获得一笔巨额财富，你们的第一反应更倾向于？",
-                type: "single",
-                options: [
-                    { text: "立刻存起来或投资，为未来铺路", score: 5 },
-                    { text: "先去享受生活，环球旅行", score: 3 },
-                    { text: "各自买自己想要很久的东西", score: 1 },
-                    { text: "会因此产生巨大的分歧", score: 0 }
-                ]
-            },
-            {
-                id: 2,
-                tag: "未来规划",
-                text: "对于“结婚”这件事，你们目前的共识是？",
-                type: "single",
-                options: [
-                    { text: "有明确的时间表和计划", score: 5 },
-                    { text: "大方向一致，细节还在磨合", score: 4 },
-                    { text: "顺其自然，走到哪算哪", score: 2 },
-                    { text: "尽量回避讨论这个话题", score: 0 }
-                ]
-            },
-            {
-                id: 3,
-                tag: "生活方式",
-                text: "周末休息时，你们最倾向于哪种度过方式？",
-                type: "single",
-                options: [
-                    { text: "宅在家里一起看电影/做饭", score: 4 },
-                    { text: "各自做自己的事，互不打扰", score: 3 },
-                    { text: "一起去户外运动或探店", score: 5 },
-                    { text: "参加朋友聚会", score: 2 }
-                ]
-            },
-            {
-                id: 4,
-                tag: "事业发展",
-                text: "如果一方需要去外地发展事业，另一方会？",
-                type: "single",
-                options: [
-                    { text: "全力支持，甚至愿意随行", score: 5 },
-                    { text: "接受异地，但约定结束期限", score: 4 },
-                    { text: "非常抗拒，要求对方放弃", score: 1 },
-                    { text: "可能会因此分手", score: 0 }
-                ]
-            },
-            {
-                id: 5,
-                tag: "社交圈子",
-                text: "你们是否融入了对方的社交圈子？",
-                type: "single",
-                options: [
-                    { text: "是的，朋友们都很熟悉", score: 5 },
-                    { text: "只认识几个核心好友", score: 3 },
-                    { text: "几乎不认识，各玩各的", score: 1 },
-                    { text: "对方有意隐藏社交关系", score: 0 }
-                ]
-            },
-            {
-                id: 6,
-                tag: "消费观念",
-                text: "在花钱这件事情上，最符合你们情况的是？",
-                type: "single",
-                options: [
-                    { text: "大额支出会互相商量", score: 5 },
-                    { text: "各自经济独立，互不过问", score: 3 },
-                    { text: "有一方经常超前消费", score: 0 },
-                    { text: "有共同的储蓄账户管理", score: 5 }
-                ]
-            },
-            // 第二部分：沟通与冲突 (7-15)
-            {
-                id: 7,
-                tag: "冲突处理",
-                text: "吵架后，通常是谁先低头？",
-                type: "single",
-                options: [
-                    { text: "轮流低头，看谁有理", score: 5 },
-                    { text: "总是其中一方", score: 3 },
-                    { text: "冷战很久，最后不了了之", score: 0 },
-                    { text: "我们会理性复盘，不记仇", score: 5 }
-                ]
-            },
-            {
-                id: 8,
-                tag: "情感沟通",
-                text: "当你遇到委屈时，你会？",
-                type: "single",
-                options: [
-                    { text: "第一时间告诉对方求安慰", score: 5 },
-                    { text: "自己消化，不想传递负能量", score: 2 },
-                    { text: "暗示对方，对方不懂就生气", score: 1 },
-                    { text: "找朋友倾诉而不是伴侣", score: 1 }
-                ]
-            },
-            {
-                id: 9,
-                tag: "信任基础",
-                text: "你们会互相查看对方的手机吗？",
-                type: "single",
-                options: [
-                    { text: "完全公开，随便看但很少看", score: 5 },
-                    { text: "注重隐私，坚决不给看", score: 2 },
-                    { text: "经常查岗，以此获得安全感", score: 0 },
-                    { text: "不知道密码，也不感兴趣", score: 3 }
-                ]
-            },
-            {
-                id: 10,
-                tag: "争吵禁忌",
-                text: "吵架时，你们绝对不会触碰的底线是？",
-                type: "single",
-                options: [
-                    { text: "我们从不触碰任何底线", score: 5 },
-                    { text: "可能会提分手", score: 0 },
-                    { text: "可能会翻旧账", score: 1 },
-                    { text: "可能会冷战/离家出走", score: 1 }
-                ]
-            },
-            {
-                id: 11,
-                tag: "倾听意愿",
-                text: "对方在讲他不感兴趣的话题时，你的反应是？",
-                type: "single",
-                options: [
-                    { text: "虽然不懂，但会认真听", score: 5 },
-                    { text: "敷衍应付，玩手机", score: 1 },
-                    { text: "直接打断，换个话题", score: 0 },
-                    { text: "努力提问互动", score: 5 }
-                ]
-            },
-            {
-                id: 12,
-                tag: "情绪价值",
-                text: "对方情绪崩溃时，你能准确接住吗？",
-                type: "single",
-                options: [
-                    { text: "总是能，我是情绪稳定剂", score: 5 },
-                    { text: "有时候会不知所措", score: 3 },
-                    { text: "我会比对方更崩溃", score: 0 },
-                    { text: "我会试图讲道理解决问题", score: 2 }
-                ]
-            },
-            {
-                id: 13,
-                tag: "诚实原则",
-                text: "对于“善意的谎言”，你们的态度是？",
-                type: "single",
-                options: [
-                    { text: "可以接受，只要初衷是好的", score: 4 },
-                    { text: "完全不能接受，必须坦诚", score: 3 },
-                    { text: "只要不被发现就行", score: 0 },
-                    { text: "看事情大小", score: 3 }
-                ]
-            },
-            {
-                id: 14,
-                tag: "异性边界",
-                text: "伴侣有很好的异性知己，你会？",
-                type: "single",
-                options: [
-                    { text: "完全信任，不介意", score: 4 },
-                    { text: "有些吃醋，但不会限制", score: 3 },
-                    { text: "要求他们保持距离", score: 2 },
-                    { text: "非常介意，必须断交", score: 1 }
-                ]
-            },
-            {
-                id: 15,
-                tag: "决策模式",
-                text: "遇到重大决定意见不一致时？",
-                type: "single",
-                options: [
-                    { text: "寻找折中方案", score: 5 },
-                    { text: "听比较强势的那一方", score: 2 },
-                    { text: "各做各的决定", score: 1 },
-                    { text: "僵持不下，搁置争议", score: 1 }
-                ]
-            },
-            // 第三部分：亲密与细节 (16-24)
-            {
-                id: 16,
-                tag: "亲密接触",
-                text: "你们现在的肢体接触频率是？",
-                type: "single",
-                options: [
-                    { text: "每天都有拥抱或亲吻", score: 5 },
-                    { text: "偶尔，像例行公事", score: 2 },
-                    { text: "几乎没有了，像室友", score: 0 },
-                    { text: "看心情，起伏很大", score: 3 }
-                ]
-            },
-            {
-                id: 17,
-                tag: "仪式感",
-                text: "对方记得你们的纪念日吗？",
-                type: "single",
-                options: [
-                    { text: "总能给我惊喜", score: 5 },
-                    { text: "记得，会简单庆祝", score: 4 },
-                    { text: "需要我提醒才记得", score: 2 },
-                    { text: "经常忘记", score: 0 }
-                ]
-            },
-            {
-                id: 18,
-                tag: "日常细节",
-                text: "对方最常为你做的一类事是？",
-                type: "single",
-                options: [
-                    { text: "生活照顾（如倒水/做饭）", score: 5 },
-                    { text: "技能支持（如修电脑/教学）", score: 4 },
-                    { text: "接送上下班", score: 4 },
-                    { text: "比较少主动做事", score: 1 }
-                ]
-            },
-            {
-                id: 19,
-                tag: "赞美反馈",
-                text: "你们互相赞美的频率是？",
-                type: "single",
-                options: [
-                    { text: "经常，毫不吝啬", score: 5 },
-                    { text: "偶尔，心情好的时候", score: 3 },
-                    { text: "很少，更多是挑剔", score: 0 },
-                    { text: "习惯性互怼", score: 2 }
-                ]
-            },
-            {
-                id: 20,
-                tag: "独处空间",
-                text: "你们在一起时，如果不说话会觉得尴尬吗？",
-                type: "single",
-                options: [
-                    { text: "完全不会，很舒服", score: 5 },
-                    { text: "有点，会找话题硬聊", score: 2 },
-                    { text: "会觉得压抑", score: 0 },
-                    { text: "我们很少有不说话的时候", score: 4 }
-                ]
-            },
-            {
-                id: 21,
-                tag: "兴趣爱好",
-                text: "你们对对方爱好的态度是？",
-                type: "single",
-                options: [
-                    { text: "虽然不喜欢但会陪着玩", score: 5 },
-                    { text: "各玩各的，互不干涉", score: 3 },
-                    { text: "觉得对方的爱好浪费时间", score: 0 },
-                    { text: "试图改变对方的爱好", score: 1 }
-                ]
-            },
-            {
-                id: 22,
-                tag: "外貌吸引",
-                text: "在对方目前眼里，你的吸引力？",
-                type: "single",
-                options: [
-                    { text: "依然很有魅力", score: 5 },
-                    { text: "平淡了，像亲人", score: 3 },
-                    { text: "经常嫌弃我不打扮", score: 0 },
-                    { text: "不清楚", score: 2 }
-                ]
-            },
-            {
-                id: 23,
-                tag: "分享欲",
-                text: "看到有趣的视频或段子，你通常会？",
-                type: "single",
-                options: [
-                    { text: "立刻转发给对方", score: 5 },
-                    { text: "攒着见面一起看", score: 4 },
-                    { text: "自己笑笑就算了", score: 0 },
-                    { text: "发朋友圈但不私发", score: 1 }
-                ]
-            },
-            {
-                id: 24,
-                tag: "安全感",
-                text: "这段关系给你的感觉主要是？",
-                type: "single",
-                options: [
-                    { text: "踏实、温暖", score: 5 },
-                    { text: "刺激、激情", score: 4 },
-                    { text: "患得患失", score: 1 },
-                    { text: "疲惫、束缚", score: 0 }
-                ]
-            },
-            // 第四部分：深度与默契 (25-30)
-            {
-                id: 25,
-                tag: "共同成长",
-                text: "和对方在一起后，你觉得自己变好了吗？",
-                type: "single",
-                options: [
-                    { text: "是的，更加自信乐观", score: 5 },
-                    { text: "没什么变化", score: 3 },
-                    { text: "变得更加焦虑/自卑", score: 0 },
-                    { text: "放弃了很多自我", score: 1 }
-                ]
-            },
-            {
-                id: 26,
-                tag: "默契程度",
-                text: "一个眼神，对方能懂你的意思吗？",
-                type: "single",
-                options: [
-                    { text: "经常可以，这很神奇", score: 5 },
-                    { text: "偶尔可以", score: 3 },
-                    { text: "完全不行，必须直说", score: 2 },
-                    { text: "总是误解我的意思", score: 0 }
-                ]
-            },
-            {
-                id: 27,
-                tag: "人生排序",
-                text: "在对方的人生排序中，你觉得你排在？",
-                type: "single",
-                options: [
-                    { text: "第一位，超过父母工作", score: 5 },
-                    { text: "前三位，非常重要", score: 4 },
-                    { text: "排在工作/游戏之后", score: 1 },
-                    { text: "不确定", score: 2 }
-                ]
-            },
-            {
-                id: 28,
-                tag: "依赖程度",
-                text: "遇到困难时，你是对方的第一求助对象吗？",
-                type: "single",
-                options: [
-                    { text: "是的，绝对", score: 5 },
-                    { text: "有时候是", score: 3 },
-                    { text: "不是，他更愿意自己扛", score: 2 },
-                    { text: "不是，他更愿意找朋友", score: 1 }
-                ]
-            },
-            {
-                id: 29,
-                tag: "未来期待",
-                text: "对于未来，你们最核心的共同期待是？",
-                type: "single",
-                options: [
-                    { text: "组建家庭/养育后代", score: 5 },
-                    { text: "一起环游世界/享受二人世界", score: 5 },
-                    { text: "事业有成，财富自由", score: 5 },
-                    { text: "目前没有特别一致的期待", score: 1 }
-                ]
-            },
-            {
-                id: 30,
-                tag: "终极拷问",
-                text: "如果有来世，你还会选择Ta吗？",
-                type: "single",
-                options: [
-                    { text: "毫不犹豫，一定要找到Ta", score: 5 },
-                    { text: "会考虑，但希望换个相处模式", score: 3 },
-                    { text: "再也不见了", score: 0 },
-                    { text: "不知道", score: 2 }
-                ]
-            }
-        ];
+    <!-- 测试题目界面 -->
+    <div id="view-quiz" class="hidden">
+        <div id="question-card" class="glass-card">
+            <h2 id="question-text" class="text-xl font-medium mb-8 leading-snug">
+                加载中...
+            </h2>
+            <div id="options-container">
+                <!-- 选项动态加载 -->
+            </div>
+        </div>
+    </div>
 
-        let currentQuestionIndex = 0;
-        let totalScore = 0;
-
-        // 初始化
-        function startQuiz() {
-            document.getElementById('welcome-page').classList.add('hidden');
-            const quizContainer = document.getElementById('quiz-container');
-            quizContainer.classList.add('active');
-            renderQuestion();
-        }
-
-        // 渲染题目
-        function renderQuestion() {
-            const container = document.getElementById('card-area');
-            const q = questions[currentQuestionIndex];
+    <!-- 结果报告界面 -->
+    <div id="view-result" class="hidden">
+        <div class="glass-card mb-6">
+            <div class="text-center mb-8">
+                <span class="text-xs text-blue-400 font-medium tracking-widest uppercase">报告预览</span>
+                <h2 class="text-2xl font-light mt-2">生命脚本分析报告</h2>
+            </div>
             
-            // 更新进度条
-            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
-            document.getElementById('progress-bar').style.width = `${progress}%`;
-            document.getElementById('progress-text').textContent = `${currentQuestionIndex + 1}/${questions.length}`;
-
-            // 构建HTML
-            let optionsHtml = '';
-            q.options.forEach((opt, idx) => {
-                optionsHtml += `
-                    <div class="option-item" onclick="handleOptionClick(this, ${idx})">
-                        ${opt.text}
-                        <div class="radio-indicator"></div>
-                    </div>
-                `;
-            });
-
-            container.innerHTML = `
-                <div class="question-card">
-                    <div class="question-tag"># ${q.tag}</div>
-                    <div class="question-text">${q.text}</div>
-                    <div class="options-list">
-                        ${optionsHtml}
+            <div class="space-y-8">
+                <div>
+                    <h3 class="text-sm font-medium border-l-4 border-blue-200 pl-3 mb-4">核心维度影响分布</h3>
+                    <div id="dimensions-score" class="space-y-4">
+                        <!-- 动态填充 -->
                     </div>
                 </div>
-            `;
-        }
 
-        // 处理选项点击 (全单选逻辑)
-        window.handleOptionClick = function(el, idx) {
-            // UI 更新
-            const allOptions = document.querySelectorAll('.option-item');
-            allOptions.forEach(opt => opt.classList.remove('selected'));
-            el.classList.add('selected');
+                <div>
+                    <h3 class="text-sm font-medium border-l-4 border-blue-200 pl-3 mb-4">行为模式深度解析</h3>
+                    <p id="pattern-analysis" class="text-sm text-gray-600 leading-relaxed font-light">
+                        正在生成深度解析...
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-medium border-l-4 border-blue-200 pl-3 mb-4">成长觉察建议</h3>
+                    <div id="suggestions" class="space-y-3">
+                        <!-- 动态填充 -->
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full mt-12 py-4 border border-gray-200 text-gray-400 rounded-2xl text-xs font-medium tracking-widest">
+                重新进行测试
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 题目数据：维度：P (Personality 性格), R (Relationship 关系), E (Emotion 情绪)
+    const questions = [
+        { q: "在社交场合，我经常下意识地观察他人的神色，担心自己说错话。", d: "P", options: [
+            { text: "总是如此", s: 4 }, { text: "经常这样", s: 3 }, { text: "偶尔", s: 2 }, { text: "极少或从不", s: 1 }
+        ]},
+        { q: "面对冲突时，我的第一反应通常是沉默、回避或顺从，而非表达不满。", d: "R", options: [
+            { text: "非常符合", s: 4 }, { text: "比较符合", s: 3 }, { text: "不太符合", s: 2 }, { text: "完全不符", s: 1 }
+        ]},
+        { q: "当我有负面情绪时，我会感到愧疚或羞耻，认为我不应该这样想。", d: "E", options: [
+            { text: "总是如此", s: 4 }, { text: "经常这样", s: 3 }, { text: "偶尔", s: 2 }, { text: "极少或从不", s: 1 }
+        ]},
+        { q: "我很难对亲近的人说“不”，即使那会让我非常疲惫。", d: "R", options: [
+            { text: "总是如此", s: 4 }, { text: "经常这样", s: 3 }, { text: "偶尔", s: 2 }, { text: "极少或从不", s: 1 }
+        ]},
+        { q: "即使做出了成绩，我依然觉得那只是运气，或者做得还远远不够好。", d: "P", options: [
+            { text: "非常符合", s: 4 }, { text: "比较符合", s: 3 }, { text: "不太符合", s: 2 }, { text: "完全不符", s: 1 }
+        ]},
+        { q: "当别人对我表达友善时，我第一时间会感到不安，担心未来无法回报。", d: "R", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我倾向于压抑自己的需求，以换取家庭或团体的和谐。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我认为‘脆弱’是不被允许的，人必须时刻保持强大和有用。", d: "E", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我发现自己很难彻底信任一个人，总觉得关系最终会走向破裂。", d: "R", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "在亲密关系中，如果对方冷落我，我会产生强烈的被抛弃感。", d: "E", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我习惯通过照顾别人来获取自己的存在感。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我的父母曾经经常当着我的面激烈争吵或冷战。", d: "R", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "小时候我经常觉得自己需要‘听话’才能获得爱。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "面对突发状况，我的焦虑感往往会超过事情本身的严重程度。", d: "E", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我很难在别人面前流泪，哪怕是在最痛苦的时候。", d: "E", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我经常在关系中扮演‘拯救者’或‘调停者’的角色。", d: "R", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我对自己非常苛刻，无法容忍微小的失误。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我会下意识地模仿父母中某一方的说话方式，即使我不喜欢那样。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我觉得自己必须表现得很优秀，父母才会为我感到骄傲。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "在感情中，我容易被那种‘需要我拯救’的人所吸引。", d: "R", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "遇到挫折时，我脑海中第一个声音通常是责备自己。", d: "E", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我害怕冲突到了甚至不敢提合理要求的地步。", d: "R", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我常常觉得自己是个局外人，很难真正融入一个集体。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我倾向于通过过度工作或忙碌来逃避内心的空虚感。", d: "E", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我很难向父母表达我的真实情感或不满。", d: "R", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我觉得照顾自己的情绪是一件很自私的事情。", d: "E", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "在关系中，如果对方表现出过度的热情，我会下意识想要逃离。", d: "R", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我觉得自己的人生成就很大程度上是为了弥补父母的遗憾。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "我会反复反思社交中的细节，担心自己让别人尴尬了。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] },
+        { q: "当我有成就感时，我第一反应是父母是否会认可。", d: "P", options: [{ text: "是", s: 4 }, { text: "否", s: 1 }] }
+    ];
+
+    let currentIndex = 0;
+    let scores = { P: 0, R: 0, E: 0 };
+
+    function startTest() {
+        document.getElementById('view-welcome').classList.add('hidden');
+        document.getElementById('view-quiz').classList.remove('hidden');
+        document.getElementById('header-progress').classList.remove('hidden');
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = questions[currentIndex];
+        const card = document.getElementById('question-card');
+        card.style.opacity = 0;
+        card.style.transform = "translateY(10px)";
+        
+        setTimeout(() => {
+            document.getElementById('question-index').innerText = `${String(currentIndex + 1).padStart(2, '0')} / ${questions.length}`;
+            document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.q;
             
-            // 计分
-            const score = questions[currentQuestionIndex].options[idx].score;
-            totalScore += score;
-
-            // 延迟跳转
-            setTimeout(() => {
-                nextQuestion();
-            }, 300);
-        };
-
-        // 下一题逻辑
-        window.nextQuestion = function() {
-            currentQuestionIndex++;
-
-            if (currentQuestionIndex < questions.length) {
-                // 增加过渡动画
-                const card = document.querySelector('.question-card');
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(-20px)';
-                
-                setTimeout(() => {
-                    renderQuestion();
-                }, 250);
-            } else {
-                showResult();
-            }
-        };
-
-        // 显示结果
-        function showResult() {
-            document.getElementById('quiz-container').style.display = 'none';
-            const resultPage = document.getElementById('result-page');
-            resultPage.classList.remove('hidden');
-
-            // 简单的分数动画
-            const finalScoreEl = document.getElementById('final-score');
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
             
-            // 计算总分百分比
-            // 30题，全单选，每题最高5分，满分150
-            const maxPossibleScore = 150; 
-            let percentage = Math.round((totalScore / maxPossibleScore) * 100);
-            if (percentage > 100) percentage = 100;
-            if (percentage < 0) percentage = 0;
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt.text;
+                btn.onclick = () => handleAnswer(q.d, opt.s);
+                container.appendChild(btn);
+            });
+            
+            card.style.opacity = 1;
+            card.style.transform = "translateY(0)";
+        }, 200);
+    }
 
-            // 数字滚动动画
-            let start = 0;
-            const duration = 1500;
-            const startTime = performance.now();
+    function handleAnswer(dimension, score) {
+        scores[dimension] += score;
+        currentIndex++;
+        if (currentIndex < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
 
-            function animate(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                // Ease out quart
-                const ease = 1 - Math.pow(1 - progress, 4);
-                
-                const currentVal = Math.floor(start + (percentage - start) * ease);
-                finalScoreEl.textContent = currentVal + '%';
+    function showResult() {
+        document.getElementById('view-quiz').classList.add('hidden');
+        document.getElementById('header-progress').classList.add('hidden');
+        document.getElementById('view-result').classList.remove('hidden');
 
-                if (progress < 1) {
-                    requestAnimationFrame(animate);
-                }
-            }
-            requestAnimationFrame(animate);
+        const totalP = questions.filter(q => q.d === 'P').length * 4;
+        const totalR = questions.filter(q => q.d === 'R').length * 4;
+        const totalE = questions.filter(q => q.d === 'E').length * 4;
 
-            // 生成评价
-            generateAdvice(percentage);
+        const percP = Math.round((scores.P / totalP) * 100);
+        const percR = Math.round((scores.R / totalR) * 100);
+        const percE = Math.round((scores.E / totalE) * 100);
+
+        renderScoreBar('性格特质影响', percP, '#ff7675');
+        renderScoreBar('关系模式影响', percR, '#74b9ff');
+        renderScoreBar('情绪处理影响', percE, '#55efc4');
+
+        let analysis = "";
+        let advice = [];
+
+        if (percP > 70) {
+            analysis += "你在性格形成上深受家庭期待的影响，倾向于通过顺从或过度成就来证明自己的价值。";
+            advice.push("观察你内心的‘应该’指令，尝试在不寻求认可的情况下做一次决定。");
+        } else {
+            analysis += "你在性格上保持了较好的独立空间，能够区分家庭期待与个人意愿。";
         }
 
-        function generateAdvice(score) {
-            let desc = "";
-            let advice = "";
-
-            if (score >= 90) {
-                desc = "Hanson，这简直是天作之合！你们的灵魂契合度极高，价值观高度一致，且拥有深厚的情感基础。你们不仅是恋人，更是彼此最好的战友和知己。";
-                advice = "保持这种透明的沟通模式。由于关系太顺滑，有时可能会忽略仪式感，建议定期安排只属于你们的“心动约会”，让激情与默契并存。";
-            } else if (score >= 75) {
-                desc = "你们是令人羡慕的“成长型伴侣”。虽然在某些小细节上有差异，但大方向非常一致。你们懂得互相包容，关系健康且稳固。";
-                advice = "在遇到分歧时，试着多问一句“为什么这对他/她这么重要”。继续强化共同的生活目标，你们的未来非常可期。";
-            } else if (score >= 60) {
-                desc = "你们处于“磨合关键期”。感情基础不错，但在金钱观、沟通方式或未来规划上存在明显的错位。爱存在，但相处有时会累。";
-                advice = "Hanson，建议你们安排一次深度谈话，不是为了争对错，而是为了制定规则。例如：吵架不过夜、设定共同储蓄目标。不要回避问题。";
-            } else {
-                desc = "警报拉响。测试显示你们在核心价值观或沟通模式上存在较大裂痕。可能一方在隐忍，或者双方都在无效消耗。";
-                advice = "这并不代表必须分手，但代表必须改变。请暂停相互指责，思考一下：这段关系是否满足了你的核心需求？如果想要继续，需要从重建信任和尊重开始。";
-            }
-
-            document.getElementById('result-description').textContent = desc;
-            document.getElementById('result-advice').textContent = advice;
+        if (percR > 70) {
+            analysis += "在人际关系中，你容易复现家庭中的权力结构，可能存在边界感模糊的问题。";
+            advice.push("建立清晰的物理与心理边界，明确告诉他人你的底线。");
         }
 
-        // 禁止 iOS 双击缩放
-        document.addEventListener('dblclick', function(event) {
-            event.preventDefault();
-        }, { passive: false });
-    </script>
+        if (percE > 70) {
+            analysis += "你的情绪表达模式带有明显的家庭印记，可能习惯于自我压抑或通过第三方排解。";
+            advice.push("每天进行三分钟的躯体扫描，直接感受并接纳当下的情绪流动。");
+        }
+
+        document.getElementById('pattern-analysis').innerText = analysis || "你的各项指标较为均衡，展现出健康的自我调适能力。";
+        
+        const sugContainer = document.getElementById('suggestions');
+        sugContainer.innerHTML = '';
+        advice.forEach(text => {
+            const item = document.createElement('div');
+            item.className = 'p-4 bg-white/50 rounded-xl text-xs text-gray-500 leading-relaxed border border-white/40 shadow-sm';
+            item.innerText = `• ${text}`;
+            sugContainer.appendChild(item);
+        });
+    }
+
+    function renderScoreBar(label, perc, color) {
+        const div = document.createElement('div');
+        div.innerHTML = `
+            <div class="flex justify-between text-[11px] mb-1.5 text-gray-500">
+                <span>${label}</span>
+                <span class="font-medium">${perc}%</span>
+            </div>
+            <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <div class="h-full rounded-full" style="width: ${perc}%; background: ${color}; transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1)"></div>
+            </div>
+        `;
+        document.getElementById('dimensions-score').appendChild(div);
+    }
+</script>
+
 </body>
 </html>
